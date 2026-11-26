@@ -73,10 +73,8 @@ Para emitirlo, basta con capturar la ventana del navegador con el programa de em
 (por ejemplo, OBS Studio).
 
 **Sonido.** Los navegadores no dejan sonar nada hasta el primer clic en la página, así
-que conviene pulsar en ella (por ejemplo, para elegir una bandera) antes de emitir. El
-sonido de crecer (`raise.wav`) no se incluye por ahora: sin él, ese momento va en
-silencio y lo demás suena igual. La lista está en
-[`assets/sounds/LEEME.md`](assets/sounds/LEEME.md).
+que conviene pulsar en ella (por ejemplo, para elegir una bandera) antes de emitir. La
+lista de sonidos está en [`assets/sounds/LEEME.md`](assets/sounds/LEEME.md).
 
 ## Cómo funciona
 
