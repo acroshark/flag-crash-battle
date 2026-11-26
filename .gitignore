@@ -1,7 +1,3 @@
-# Sonido de crecer: no se incluye por ahora; se pone a mano en local
-# (ver assets/sounds/LEEME.md).
-assets/sounds/raise.wav
-
 # Secretos y configuración local
 .env
 .env.*
