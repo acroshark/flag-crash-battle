@@ -1,0 +1,27 @@
+# Sonidos: no se publican porque su licencia no está confirmada.
+# Se ponen a mano en local (ver assets/sounds/LEEME.md).
+assets/sounds/*.wav
+assets/sounds/*.mp3
+assets/sounds/*.ogg
+
+# Secretos y configuración local
+.env
+.env.*
+!.env.example
+config.php
+
+# Registros, cachés y temporales
+*.log
+*.tmp
+*.bak
+*~
+node_modules/
+dist/
+__pycache__/
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
