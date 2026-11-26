@@ -1,16 +1,16 @@
 # Sonidos
 
-Los efectos de sonido no se incluyen en el repositorio porque su licencia no está
-confirmada. Sin ellos el juego funciona igual, en silencio.
+Aquí están los efectos de sonido del juego, que son del autor, como el resto del proyecto.
 
-Para tener sonido, deja en esta carpeta archivos propios o con licencia libre con
-estos nombres (el `.gitignore` evita que se suban por descuido):
+| Archivo           | Cuándo suena                        | Peso         |
+| ----------------- | ----------------------------------- | ------------ |
+| `wins.wav`        | Victoria (queda una sola bandera)   | 1,8 MB       |
+| `colision.wav`    | Choque entre dos banderas           | 113 KB       |
+| `decrease.wav`    | Una bandera encoge o recibe un rayo | 113 KB       |
+| `eliminated.wav`  | Una bandera queda fuera             | 225 KB       |
+| `protection.wav`  | Una bandera coge el escudo          | 428 KB       |
+| `raise.wav`       | Una bandera crece                   | No incluido  |
 
-| Archivo           | Cuándo suena                        |
-| ----------------- | ----------------------------------- |
-| `wins.wav`        | Victoria (queda una sola bandera)   |
-| `colision.wav`    | Choque entre dos banderas           |
-| `raise.wav`       | Una bandera crece                   |
-| `decrease.wav`    | Una bandera encoge o recibe un rayo |
-| `eliminated.wav`  | Una bandera queda eliminada         |
-| `protection.wav`  | Una bandera coge el escudo          |
+`raise.wav` no se incluye por ahora. Sin él, el juego funciona igual y ese momento va en
+silencio; si se deja un `raise.wav` en esta carpeta, el juego lo usa (el `.gitignore`
+evita que se suba por descuido).

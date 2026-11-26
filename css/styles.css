@@ -81,26 +81,64 @@ body {
     height: auto;
 }
 
+/* 2025-10-30 22:17 - Reducido gap para acercar título al área de combate */
 .game-container {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 20px;
+    gap: 5px;
+    position: relative;
 }
 
-.game-title {
-    color: #FFD700;
-    font-size: 2.5em;
+/* 2025-10-30 22:03 - Contenedor del timer fuera del área de combate */
+/* 2025-10-30 22:05 - Ajustada posición para mejor visibilidad (debajo a la izquierda de controles) */
+#timer-container {
+    position: absolute;
+    bottom: 15px;
+    left: 10px;
+    font-size: 20px;
     font-weight: bold;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    color: #FFD700;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+    font-family: monospace;
+    background-color: rgba(0, 0, 0, 0.8);
+    padding: 10px 25px;
+    border-radius: 10px;
+    border: 2px solid #FFD700;
+    min-width: 90px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+}
+
+/* 2025-10-30 22:08 - Título reducido y posicionado dentro del área de combate */
+/* 2025-10-30 22:16 - Título fuera del área, sin fondo ni línea divisoria */
+/* 2025-10-30 22:20 - Título flotando sobre el área de combate con position absolute */
+/* 2025-10-30 22:22 - Forzado a una sola línea con white-space: nowrap */
+.game-title {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #FFD700;
+    font-size: 2em;
+    font-weight: bold;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.9);
     letter-spacing: 2px;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    white-space: nowrap;
+    z-index: 10;
 }
 
 /* 2025-10-05 13:35 - Cambiado aspect ratio de 16:9 a 9:16 (vertical) */
+/* 2025-10-30 22:08 - Aumentada altura del área de combate */
+/* 2025-10-30 22:21 - Añadido position relative para que el título absolute flote correctamente */
 .game-area {
+    position: relative;
     width: auto;
-    height: 90vh;
-    max-height: 900px;
+    height: 95vh;
+    max-height: 95vh;
     aspect-ratio: 9 / 16;
     background-color: #000000;
     border: 3px solid #FFD700;
@@ -111,6 +149,7 @@ body {
     box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
 }
 
+/* 2025-10-30 22:18 - Aumentado espacio de play-zone ya que el título está fuera */
 .play-zone {
     flex: 1;
     background-color: #000000;
@@ -123,16 +162,17 @@ body {
 
 /* 2025-10-05 13:35 - Añadido diseño para botones circulares 3D */
 /* 2025-10-28 01:34 - Mantenida altura en 10% para no reducir el cuadrilátero */
+/* 2025-10-30 22:09 - Reducida altura a 8% para dar más espacio al área de juego */
 .controls-zone {
-    height: 10%;
+    height: 8%;
     background-color: #1a1a1a;
     border-top: 2px solid #FFD700;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    padding: 4px;
-    gap: 3px;
+    padding: 3px;
+    gap: 2px;
 }
 
 .button-row {
@@ -144,9 +184,10 @@ body {
 
 /* 2025-10-28 01:31 - Reducido tamaño de 70px a 45px para 2 filas */
 /* 2025-10-28 01:34 - Reducido a 32px para que quepan 2 filas en 10% de altura */
+/* 2025-10-30 22:10 - Reducido a 28px para que quepan 2 filas en 8% de altura */
 .control-btn {
-    width: 32px;
-    height: 32px;
+    width: 28px;
+    height: 28px;
     border-radius: 50%;
     border: none;
     background: linear-gradient(145deg, #FFD700, #B8860B);
@@ -181,8 +222,9 @@ body {
     transform: translateY(1px);
 }
 
+/* 2025-10-30 22:12 - Ajustado tamaño de icono para botones de 28px */
 #btn-3 .btn-icon {
-    font-size: 14px;
+    font-size: 12px;
 }
 
 #btn-4 {
@@ -201,10 +243,11 @@ body {
     border: 2px solid #FFEB3B; /* Borde amarillo luminoso */
 }
 
+/* 2025-10-30 22:13 - Ajustado tamaño de flechas para botones de 28px */
 #btn-1 span {
     position: absolute;
     color: black;
-    font-size: 6px;
+    font-size: 5px;
     font-weight: bold;
 }
 
@@ -239,10 +282,11 @@ body {
     border: 2px solid #FFC107; /* Borde amarillo */
 }
 
+/* 2025-10-30 22:13 - Ajustado tamaño de flechas para botones de 28px */
 #btn-2 span {
     position: absolute;
     color: black;
-    font-size: 6px;
+    font-size: 5px;
     font-weight: bold;
 }
 
@@ -334,8 +378,9 @@ body {
     background: linear-gradient(145deg, #2ebf4d, #28a745);
 }
 
+/* 2025-10-30 22:12 - Ajustado tamaño de icono para botones de 28px */
 #btn-10 .btn-icon {
-    font-size: 14px;
+    font-size: 12px;
 }
 
 /* 2025-10-05 13:45 - Estilos para las banderas en el área de juego */
@@ -372,25 +417,26 @@ body {
 /* 2025-10-05 13:35 - Ajustes responsive para aspect ratio 9:16 */
 /* 2025-10-28 01:31 - Ajustado tamaño de botones para 2 filas */
 /* 2025-10-28 01:34 - Reducido a 28px para mantener 2 filas en 10% de altura */
+/* 2025-10-30 22:11 - Actualizados tamaños para nuevo layout */
 @media (max-width: 768px) {
     .game-title {
-        font-size: 1.8em;
+        font-size: 1.6em;
     }
     
     .game-area {
-        height: 85vh;
+        height: 90vh;
     }
     
     .control-btn {
-        width: 28px;
-        height: 28px;
+        width: 24px;
+        height: 24px;
     }
     
     .btn-icon {
-        font-size: 12px;
+        font-size: 10px;
     }
     
     .button-row {
-        gap: 6px;
+        gap: 5px;
     }
 }

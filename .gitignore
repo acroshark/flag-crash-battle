@@ -1,8 +1,6 @@
-# Sonidos: no se publican porque su licencia no está confirmada.
-# Se ponen a mano en local (ver assets/sounds/LEEME.md).
-assets/sounds/*.wav
-assets/sounds/*.mp3
-assets/sounds/*.ogg
+# Sonido de crecer: no se incluye por ahora; se pone a mano en local
+# (ver assets/sounds/LEEME.md).
+assets/sounds/raise.wav
 
 # Secretos y configuración local
 .env

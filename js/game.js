@@ -53,8 +53,8 @@ class FlagGame {
         this.selectedFlagsForGame = []; // Banderas seleccionadas por el usuario
 
         // Precargar sonidos
-        // Los archivos de sonido no van en el repositorio (ver assets/sounds/LEEME.md):
-        // si faltan, cada .play() termina en .catch() y el juego sigue en silencio.
+        // raise.wav no va en el repositorio (ver assets/sounds/LEEME.md): si falta un
+        // sonido, su .play() termina en .catch() y el juego sigue sin él.
         this.winSound = new Audio('assets/sounds/wins.wav');
         this.collisionSound = new Audio('assets/sounds/colision.wav');
         this.raiseSound = new Audio('assets/sounds/raise.wav');
@@ -787,7 +787,7 @@ class FlagGame {
                                 flag.justGotPowerUp = true;
                                 setTimeout(() => { flag.justGotPowerUp = false; }, 500);
 
-                                console.log(`✓ POWER-UP APPLIED: Flag size increased to ${(p.sizeMultiplier * 100).toFixed(0)}%`);
+                                console.log(`✓ POWER-UP APLICADO: Tamaño aumentado a ${(p.sizeMultiplier * 100).toFixed(0)}%`);
 
                                 // Notificación si alcanza el tamaño máximo
                                 if (p.sizeMultiplier === this.maxSizeMultiplier) {
@@ -798,25 +798,25 @@ class FlagGame {
                     } else if (powerUp.type === 'size-down') {
                         // Si la bandera tiene escudo, es inmune al power-down
                         if (p.isShielded) {
-                            console.log(`🛡️ ${flag.title} is shielded and resisted a size-down power-up.`);
+                            console.log(`🛡️ ${flag.title} tiene escudo y resistió un power-down.`);
                         } else {
                             // Aplicar power-down (reutilizando la lógica de encoger)
                             this.decreaseSound.cloneNode().play().catch(() => {});
                             this.applyShrinkEffect(p, flag);
-                            console.log(`✗ POWER-DOWN APPLIED: Flag size reduced to ${(p.sizeMultiplier * 100).toFixed(0)}%`);
+                            console.log(`✗ POWER-DOWN APLICADO: Tamaño reducido a ${(p.sizeMultiplier * 100).toFixed(0)}%`);
                         }
                     } else if (powerUp.type === 'shield') {
                         p.isShielded = true;
                         flag.classList.add('shielded');
                         this.shieldSound.cloneNode().play().catch(() => {});
                         this.showImmunityMessage(flag.title);
-                        console.log(`🛡️ SHIELD APPLIED to ${flag.title}`);
+                        console.log(`🛡️ ESCUDO APLICADO a ${flag.title}`);
 
                         // El escudo desaparece después de 6 segundos
                         setTimeout(() => {
                             p.isShielded = false;
                             flag.classList.remove('shielded');
-                            console.log(`🛡️ Shield wore off for ${flag.title}`);
+                            console.log(`🛡️ Escudo desactivado para ${flag.title}`);
                         }, 6000);
                     } else if (powerUp.type === 'shrink-trap') {
                         // 2025-10-29 22:35 - El trap de reducción afecta a la bandera como un power-down Y hace rebotar
@@ -825,22 +825,22 @@ class FlagGame {
                         
                         // Si la bandera tiene escudo, es inmune al trap
                         if (p.isShielded) {
-                            console.log(`🛡️ ${flag.title} is shielded and resisted the shrink trap.`);
+                            console.log(`🛡️ ${flag.title} tiene escudo y resistió la trampa.`);
                         } else {
                             this.decreaseSound.cloneNode().play().catch(() => {});
                             this.applyShrinkEffect(p, flag);
-                            console.log(`💀 SHRINK TRAP HIT: ${flag.title} size reduced to ${(p.sizeMultiplier * 100).toFixed(0)}%`);
+                            console.log(`💀 TRAMPA ACTIVADA: ${flag.title} tamaño reducido a ${(p.sizeMultiplier * 100).toFixed(0)}%`);
                         }
                         // Nota: El trap NO desaparece al ser tocado, puede afectar a múltiples banderas
                         return; // No eliminar el trap aquí
                     } else if (powerUp.type === 'sniper') {
                         // 2025-10-29 23:01 - Power-up de francotirador: la bandera empieza a disparar
                         this.activateSniperMode(flag);
-                        console.log(`🎯 SNIPER ACTIVATED: ${flag.title} is now shooting!`);
+                        console.log(`🎯 FRANCOTIRADOR ACTIVADO: ${flag.title} está disparando!`);
                     } else if (powerUp.type === 'ice-cube') {
                         // 2025-10-29 23:50 - Power-up de cubito de hielo: congela la bandera durante 8 segundos
                         this.freezeFlag(flag);
-                        console.log(`❄️ ICE CUBE: ${flag.title} is frozen for 8 seconds!`);
+                        console.log(`❄️ CUBITO DE HIELO: ${flag.title} está congelado por 8 segundos!`);
                     }
 
                     // 2025-10-29 22:23 - No eliminar el trap de reducción al tocarlo (ya tiene timeout de 10 segundos)
@@ -872,7 +872,7 @@ class FlagGame {
     applyShrinkEffect(physics, flag) {
         // Si la bandera tiene escudo, es inmune a la reducción de tamaño
         if (physics.isShielded) {
-            console.log(`🛡️ ${flag.title} is shielded and resisted shrinking from collision.`);
+            console.log(`🛡️ ${flag.title} tiene escudo y resistió reducción por colisión.`);
             return;
         }
 
@@ -888,7 +888,7 @@ class FlagGame {
 
             // 2025-10-05 21:58 - Mostrar mensaje de eliminación
             this.showEliminationMessage(flag.title);
-            console.log(`❌ ${flag.title} removed`);
+            console.log(`❌ ${flag.title} eliminado`);
             return;
         }
         
@@ -951,39 +951,23 @@ class FlagGame {
         messageElement.style.color = '#FFD700';
         messageElement.style.textShadow = '4px 4px 8px rgba(0, 0, 0, 0.8)';
         messageElement.style.zIndex = '1000';
-        messageElement.innerHTML = `${countryName} <br>WINS!`;
+        messageElement.innerHTML = `${countryName} <br>¡GANA!`;
         messageElement.style.textAlign = 'center';
         
         this.winnerMessageElement = messageElement;
         this.playZone.appendChild(this.winnerMessageElement);
-        console.log(`🏆 ${countryName} wins the game!`);
+        console.log(`🏆 ${countryName} gana el juego!`);
     }
 
     // 2025-10-05 21:55 - Crear elemento de timer
+    // 2025-10-30 22:04 - Movido fuera del área de combate al timer-container
     createTimer() {
-        if (this.timerElement) {
-            this.timerElement.remove();
-        }
-
-        const timerElement = document.createElement('div');
-        timerElement.style.position = 'absolute';
-        timerElement.style.top = '10px';
-        timerElement.style.left = '50%';
-        timerElement.style.transform = 'translateX(-50%)';
-        timerElement.style.fontSize = '18px';
-        timerElement.style.fontWeight = 'bold';
-        timerElement.style.color = '#FFD700';
-        timerElement.style.textShadow = '2px 2px 4px rgba(0, 0, 0, 0.8)';
-        timerElement.style.zIndex = '100';
-        timerElement.style.fontFamily = 'monospace';
-        timerElement.style.backgroundColor = 'rgba(0, 0, 0, 0.5)';
-        timerElement.style.padding = '5px 15px';
-        timerElement.style.borderRadius = '8px';
-        timerElement.style.border = '1px solid #FFD700';
-        timerElement.textContent = '00:00';
-
-        this.playZone.appendChild(timerElement);
-        this.timerElement = timerElement;
+        const timerContainer = document.getElementById('timer-container');
+        if (!timerContainer) return;
+        
+        // Limpiar contenido previo
+        timerContainer.textContent = '00:00';
+        this.timerElement = timerContainer;
 
         // 2025-10-05 21:58 - Crear elemento para mensajes de eliminación
         // 2025-10-27 21:12 - Aumentado fontSize de 14px a 18px para igualar con mensajes de Inmunidad y tamaño máximo
@@ -1113,7 +1097,7 @@ class FlagGame {
         messageElement.style.zIndex = '1000';
         messageElement.style.opacity = '0';
         messageElement.style.transition = 'opacity 0.5s';
-        messageElement.textContent = `${countryName} got immunity!`;
+        messageElement.textContent = `${countryName} ¡obtuvo inmunidad!`;
 
         this.playZone.appendChild(messageElement);
 
@@ -1143,7 +1127,7 @@ class FlagGame {
         messageElement.style.zIndex = '1000';
         messageElement.style.opacity = '0';
         messageElement.style.transition = 'opacity 0.5s';
-        messageElement.textContent = `${countryName} reached max size!`;
+        messageElement.textContent = `${countryName} ¡alcanzó tamaño máximo!`;
 
         this.playZone.appendChild(messageElement);
 
@@ -1729,7 +1713,7 @@ class FlagGame {
             this.eliminationMessageElement = messageElement;
         }
 
-        this.eliminationMessageElement.textContent = `${countryName} was eliminated`;
+        this.eliminationMessageElement.textContent = `${countryName} queda fuera`;
         this.eliminationMessageElement.style.opacity = '1';
 
         // Ocultar el mensaje después de 3 segundos
